@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Sampling Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Random Sampling Demo</h2>
+    <label for="valuesInput">Enter values (comma separated):</label>
+    <input type="text" id="valuesInput" placeholder="e.g. 1, 2, 3, 4, 5">
+
+    <label for="sampleSize">Number of samples:</label>
+    <input type="number" id="sampleSize" min="1" placeholder="e.g. 3">
+
+    <button onclick="sampleValues()">Sample</button>
+
+    <div class="output" id="output"></div>
+  </div>
+
+  <script>
+    function sampleValues() {
+      const valuesStr = document.getElementById("valuesInput").value;
+      const sampleSize = parseInt(document.getElementById("sampleSize").value);
+      
+      if (!valuesStr || isNaN(sampleSize) || sampleSize <= 0) {
+        document.getElementById("output").innerText = "⚠️ Please enter valid inputs.";
+        return;
+      }
+
+      let values = valuesStr.split(",").map(v => v.trim()).filter(v => v !== "");
+      if (sampleSize > values.length) {
+        document.getElementById("output").innerText = "⚠️ Sample size exceeds number of values.";
+        return;
+      }
+
+      // Random shuffle (Fisher–Yates)
+      for (let i = values.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [values[i], values[j]] = [values[j], values[i]];
+      }
+
+      const sample = values.slice(0, sampleSize);
+      document.getElementById("output").innerText = "Sample: " + sample.join(", ");
+    }
+  </script>
+</body>
+</html>
